@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Class-based, so shadcn's `dark:` styles never follow the OS setting (the app has no dark mode). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-gilroy), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* shadcn tokens, set to the design values in :root */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Design tokens with no shadcn equivalent */
+  --color-primary-hover: #3f22b8;
+  --color-primary-soft: #7b5ff0;
+  --color-primary-tint: #f2efff;
+  --color-panel: #edf4ff;
+  --color-obsidian: #0b0d10;
+  --color-ink-soft: #45454f;
+  --color-ink-faint: #a3a5b0;
+  --color-line-strong: #c4c6cd;
+  --color-rule: #9b9ba3;
+  --color-rule-soft: #c9ccd8;
+  --color-link: #1f3fcf;
+  --color-danger: #d8392b;
+  --color-success: #0aa288;
+  --color-stepper: #eceef3;
+  --color-stepper-hover: #dfe2ea;
+  --color-chip-active: #5cc4a3;
+  --color-chip-active-bg: #f1faf7;
+  --color-eyebrow: #484848; /* "REVIEW" label */
+  --color-subhead: #a8b2bd; /* review category headings */
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1f1f1f; /* Figma text */
+  --primary: #4e2fd2; /* Figma primary */
+  --primary-foreground: #ffffff;
+  --muted-foreground: #6c6c78;
+  --border: #dcdde2;
+  --ring: #4e2fd2;
+
+  /* shadcn defaults, unused by the design */
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --input: oklch(0.922 0 0);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Tailwind v4 resets buttons to the default cursor; restore the pointer. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
