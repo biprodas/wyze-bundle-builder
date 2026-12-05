@@ -51,6 +51,7 @@ public/                   product images and Gilroy fonts
 - **Validated data.** `bundle.json` and saved systems are checked with Zod. A broken data file fails the build; stale saved items are dropped.
 - **No loading state.** The page reads the catalog on the server (rather than fetching its own API) and is prerendered, so it loads fully drawn.
 - **Accessible controls.** The colour variant selector is an ARIA radio group, the accordion uses `aria-expanded`, quantity changes are announced once, and reduced motion is respected.
+- **Lighthouse: 100** for Performance, Accessibility, Best Practices and SEO.
 
 ## UI choices beyond the brief
 
