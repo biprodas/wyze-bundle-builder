@@ -9,12 +9,21 @@ Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadc
 Requires **Node.js 22.12 or newer** (developed on Node 24).
 
 ```bash
+# Clone the repo
 git clone https://github.com/biprodas/wyze-bundle-builder.git
 cd wyze-bundle-builder
+
+# Install dependencies
 npm install
-npm run dev                  # http://localhost:3000 (API: /api/bundle)
-npm run build && npm start   # production build
-npm test                     # unit tests
+
+# Start the dev server at http://localhost:3000 (API: /api/bundle)
+npm run dev
+
+# Build and run for production
+npm run build && npm start
+
+# Run unit tests and lint
+npm test
 npm run lint
 ```
 
