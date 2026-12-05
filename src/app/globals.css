@@ -40,13 +40,13 @@
   --color-rule-soft: #c9ccd8;
   --color-link: #1f3fcf;
   --color-danger: #d8392b;
-  --color-success: #0aa288;
+  --color-success: #087b67; /* Figma #0aa288, darkened for AA contrast */
   --color-stepper: #eceef3;
   --color-stepper-hover: #dfe2ea;
   --color-chip-active: #5cc4a3;
   --color-chip-active-bg: #f1faf7;
   --color-eyebrow: #484848; /* "REVIEW" label */
-  --color-subhead: #a8b2bd; /* review category headings */
+  --color-subhead: #686e75; /* review category headings; Figma #a8b2bd, darkened for AA contrast */
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

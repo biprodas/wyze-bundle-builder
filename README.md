@@ -65,6 +65,7 @@ public/                   product images and Gilroy fonts
 - **Prices are consistent rather than copied.** The design's Cam Pan v3 ×2 line doesn't match its unit price, so the starting total is $209.87, not $187.89.
 - **"As low as …/mo" is the total ÷ 12**; the design's $19.19 has no clear formula. The plan's first month is included in the single total.
 - **Steps 2–4 aren't shown open in the design,** so they reuse the Step 1 card layout.
+- **Two colours are darker than the Figma** to meet WCAG AA contrast: the review category headings and the savings message.
 - **The Sense Hub is fixed at quantity 1** (disabled steppers, as designed), so it always appears in the review panel.
 - **Some colour variants lack full-size photos,** and a few products use SVG illustrations. "Learn More" links are placeholders.
 
