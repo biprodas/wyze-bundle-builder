@@ -49,12 +49,12 @@ public/                   product images and Gilroy fonts
 |---|---|
 | Accordion, Step 1 open | One step open at a time; "Next: …" opens and scrolls to the next one. |
 | "N selected" | Counts distinct products, so two colour variants of one camera count once. |
-| Per-variant quantities | Quantities are keyed `productId::variantId`; the card's stepper edits the active colour variant. |
+| Per-variant quantities | Each colour variant has its own count. The card's stepper edits the selected one; switching colour leaves the others untouched. |
 | Review panel | One line per colour variant above zero, grouped as Cameras, Sensors, Accessories, Plan. |
-| Steppers in sync, live total | Card and review steppers dispatch to one reducer; totals are derived from it. |
+| Steppers in sync, live total | Both steppers edit the same state, so changing one updates the other, the "N selected" count and the total. |
 | Data-driven | Everything renders from `bundle.json`, including the seeded starting state. |
 | Save for later | Saved to `localStorage` and restored on the next visit. |
-| Backend (bonus) | `GET /api/bundle`, served by the same `getCatalog()` the page uses. |
+| Backend (bonus) | `GET /api/bundle` serves the same data the page renders from. |
 
 ## Decisions
 
@@ -67,7 +67,7 @@ public/                   product images and Gilroy fonts
 ## UI choices beyond the brief
 
 - **The selected colour variant is highlighted** (the brief says this styling is optional), and picking one swaps the card photo when that variant has its own photo.
-- **A card stays highlighted while any of its colour variants is in the system**, even when the active one is at 0.
+- **A card stays highlighted while any of its colour variants is in the system**, even when the selected one is at 0.
 - **Plans use a "Select plan" button,** and the plan line in the review panel has no stepper, since a plan is chosen rather than counted.
 - **Collapsed steps show "N selected" on phones only,** as in the mobile Figma, because the review panel is far below there.
 - **Save and Checkout confirm inline** under the buttons rather than in a modal.
@@ -83,7 +83,7 @@ public/                   product images and Gilroy fonts
 
 ## Known limitations
 
-- A returning shopper briefly sees the default system before the saved one loads (the page is prerendered). An inline pre-hydration script would remove this.
-- Saving is explicit: only "Save my system for later" saves, and the open step isn't remembered. Debounced autosave would be the next step.
+- A returning shopper briefly sees the default system before the saved one loads (the page is prerendered). A small script that runs before the page renders would remove this.
+- Saving is explicit: only "Save my system for later" saves, and the open step isn't remembered. Saving automatically as the shopper builds would be the next step.
 - The 28 tests cover logic (reducer, totals, persistence, validation), not components. Playwright E2E and visual regression tests would be next.
 - The Gilroy font files would need a licence for production.
